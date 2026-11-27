@@ -27,9 +27,9 @@
   const FESTIVALS = {
     christmas:    { effect: 'christmas', text: () => '🎄 Merry Christmas from Corelytic!' },
     newyear:      { effect: 'newyear',   text: () => '🎉 Happy New Year ' + nextYear() + ' from Corelytic!' },
-    republic:     { effect: 'tricolour', text: () => '🇮🇳 Happy Republic Day!' },
+    republic:     { effect: 'tricolour', text: () => '🎊 Happy Republic Day from Corelytic!' },
     holi:         { effect: 'holi',      text: () => '🎨 Happy Holi from Corelytic!' },
-    independence: { effect: 'tricolour', text: () => '🇮🇳 Happy Independence Day!' },
+    independence: { effect: 'tricolour', text: () => '🎊 Happy Independence Day from Corelytic!' },
     diwali:       { effect: 'diwali',    text: () => '🪔 Happy Diwali from Corelytic!' }
   };
 
