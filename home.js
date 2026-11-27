@@ -1,3 +1,11 @@
+// Festival effects + form-success celebration (assets/festive.js)
+(function () {
+  const s = document.createElement('script');
+  s.src = new URL('assets/festive.js', document.currentScript.src).href;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
 // =========================================================
 // 1. Mobile nav toggle
 // =========================================================
@@ -199,6 +207,7 @@ form.addEventListener('submit', async (e) => {
     statusEl.textContent = 'Thanks! We\'ve received your query and will reply within one business day.';
     statusEl.className = 'form-status success';
     form.reset();
+    if (window.CorelyticFestive) window.CorelyticFestive.celebrate();
   } catch (err) {
     statusEl.textContent = 'Something went wrong. Please email us directly at gridcellsolutions@gmail.com.';
     statusEl.className = 'form-status error';
