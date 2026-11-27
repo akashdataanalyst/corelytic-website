@@ -406,36 +406,3 @@ a.ind-card:hover .ind-card-ico{background:var(--ind,#1D5FD6);color:#fff;transfor
 .svc-card .card-more{margin-top:14px;color:var(--ind);font-weight:700;}
 @media (max-width:1100px){.service-grid.svc8{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:640px){.service-grid.svc8{grid-template-columns:1fr;}}
-
-/* ============ DESIGN REFRESH: calmer backdrop, bolder type, no stock photos ============ */
-/* 1. Calm background: drop the dots, blobs, circuits and cubes */
-body{background:#F7F9FD;}
-.px-backdrop{background-image:none;background:#F7F9FD;}
-.px-layer,.px-circuit{display:none;}
-
-/* 2. Bigger, bolder headings */
-.hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;}
-.hero-sub{font-size:clamp(16px,1.4vw,19px);max-width:560px;}
-.section-title{font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-0.03em;line-height:1.06;}
-
-/* 3. Replace stock photos with a clean branded mini-dashboard in each card's colour */
-.svc-card .svc-card-img,.ind-card .ind-card-img{position:relative;height:130px;
-  background:linear-gradient(135deg,var(--ind-soft,#EEF4FF) 0%,#FFFFFF 100%);}
-.svc-card .svc-card-img img,.ind-card .ind-card-img img{display:none;}
-.svc-card .svc-card-img::before,.ind-card .ind-card-img::before{content:'';position:absolute;left:28px;right:28px;top:24px;bottom:0;
-  border-radius:12px 12px 0 0;background-color:#fff;box-shadow:0 10px 30px rgba(10,42,94,.10);
-  background-image:
-    linear-gradient(var(--ind,#1D5FD6),var(--ind,#1D5FD6)),
-    linear-gradient(#E3E8F2,#E3E8F2),
-    linear-gradient(color-mix(in srgb,var(--ind,#1D5FD6) 35%,#fff),color-mix(in srgb,var(--ind,#1D5FD6) 35%,#fff)),
-    linear-gradient(color-mix(in srgb,var(--ind,#1D5FD6) 60%,#fff),color-mix(in srgb,var(--ind,#1D5FD6) 60%,#fff)),
-    linear-gradient(color-mix(in srgb,var(--ind,#1D5FD6) 45%,#fff),color-mix(in srgb,var(--ind,#1D5FD6) 45%,#fff)),
-    linear-gradient(var(--ind,#1D5FD6),var(--ind,#1D5FD6)),
-    linear-gradient(color-mix(in srgb,var(--ind,#1D5FD6) 25%,#fff),color-mix(in srgb,var(--ind,#1D5FD6) 25%,#fff)),
-    linear-gradient(#EEF1F6,#EEF1F6),
-    linear-gradient(#EEF1F6,#EEF1F6);
-  background-repeat:no-repeat;
-  background-size:44px 7px,70px 7px,14px 34%,14px 52%,14px 42%,14px 70%,14px 58%,22% 8px,15% 8px;
-  background-position:18px 16px,70px 16px,18px 100%,40px 100%,62px 100%,84px 100%,106px 100%,right 18px top 40px,right 18px top 58px;
-  transition:transform .4s ease;}
-.svc-card:hover .svc-card-img::before,a.ind-card:hover .ind-card-img::before{transform:translateY(-4px);}
