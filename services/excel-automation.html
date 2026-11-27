@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Excel & Google Sheets Automation — VBA, Power Query | Corelytic Technologies</title>
+<meta name="description" content="Excel automation with VBA macros, Power Query, Office Scripts and Google Apps Script — automated MIS reports, templates and data clean-up." />
+<meta property="og:title" content="Excel & Google Sheets Automation — VBA, Power Query | Corelytic Technologies" />
+<meta property="og:description" content="Excel automation with VBA macros, Power Query, Office Scripts and Google Apps Script — automated MIS reports, templates and data clean-up." />
+<meta property="og:image" content="https://akashdataanalyst.github.io/corelytic-website/assets/og-cover.png" />
+<meta property="og:url" content="https://akashdataanalyst.github.io/corelytic-website/services/excel-automation.html" />
+<meta name="theme-color" content="#0B1F3A" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need any new software?","acceptedAnswer":{"@type":"Answer","text":"Usually not. VBA and Power Query are built into desktop Excel, Office Scripts come with Microsoft 365, and Google Apps Script is free with Google Sheets."}},{"@type":"Question","name":"Will my team be able to run the automation?","acceptedAnswer":{"@type":"Answer","text":"Yes. We add simple buttons or menus, write short instructions and train the users who'll run them."}},{"@type":"Question","name":"Can you automate reports from our ERP or Tally exports?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build Power Query or script pipelines that take your ERP/Tally exports and turn them into finished reports."}},{"@type":"Question","name":"Is this a replacement for an ERP?","acceptedAnswer":{"@type":"Answer","text":"Not always. Automation is ideal when Excel is working but slow. When spreadsheets become the bottleneck, we'll tell you — and can help you move to ERPNext, Odoo or Zoho."}},{"@type":"Question","name":"How quickly can you deliver?","acceptedAnswer":{"@type":"Answer","text":"Smaller automations are often delivered within days; larger MIS systems take a few weeks."}}]}</script>
+</head>
+<body>
+<div class="topbar on-dark">
+  <div class="container">
+    <div class="topbar-tag"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span> Made in India · Built for the World</div>
+    <div class="topbar-links">
+      <a href="tel:+917300963326">+91 73009 63326</a>
+      <a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand" aria-label="Corelytic Technologies — Home">
+      <img src="../assets/corelytic-icon-light.svg" alt="" width="38" height="38" />
+      <span class="brand-name">Corelytic <span class="brand-accent">Technologies</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="../index.html#platforms" class="active">Services <svg class="chev" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="mega">
+          <a href="../services/erpnext.html"><span class="tile sm t-erpnext" aria-hidden="true">E</span><span><strong>ERPNext</strong><span class="desc">Implementation, customisation & support</span></span></a>
+          <a href="../services/salesforce.html"><span class="tile sm t-salesforce" aria-hidden="true">S</span><span><strong>Salesforce</strong><span class="desc">Sales Cloud, Service Cloud & automation</span></span></a>
+          <a href="../services/zoho.html"><span class="tile sm t-zoho" aria-hidden="true">Z</span><span><strong>Zoho</strong><span class="desc">Zoho CRM, Books, Inventory & Zoho One</span></span></a>
+          <a href="../services/odoo.html"><span class="tile sm t-odoo" aria-hidden="true">O</span><span><strong>Odoo</strong><span class="desc">Odoo Community & Enterprise setup</span></span></a>
+          <a href="../services/aws-cloud.html"><span class="tile sm t-aws" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18H7z"/></svg></span><span><strong>AWS & Cloud</strong><span class="desc">Hosting, migration, backups & DevOps</span></span></a>
+          <a href="../services/custom-apps.html"><span class="tile sm t-custom" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>Custom Apps</strong><span class="desc">Frappe apps, portals, APIs & mobile</span></span></a>
+          <a href="../services/excel-automation.html"><span class="tile sm t-excel" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><strong>Excel Automation</strong><span class="desc">VBA, Power Query & Google Sheets scripts</span></span></a>
+          <a href="../services/analytics.html"><span class="tile sm t-bi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Power BI & Looker</strong><span class="desc">Power BI & Looker Studio dashboards</span></span></a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="../index.html#industries">Industries <svg class="chev" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="mini-list">
+            <a href="../industries/manufacturing.html" target="_blank" rel="noopener">Manufacturing</a>
+            <a href="../industries/retail-ecommerce.html" target="_blank" rel="noopener">Retail &amp; E-commerce</a>
+            <a href="../industries/pharma-healthcare.html" target="_blank" rel="noopener">Pharma &amp; Healthcare</a>
+            <a href="../industries/fmcg.html" target="_blank" rel="noopener">FMCG</a>
+            <a href="../industries/logistics-distribution.html" target="_blank" rel="noopener">Logistics &amp; Distribution</a>
+            <a href="../industries/professional-services.html" target="_blank" rel="noopener">Professional Services</a>
+            <a href="../industries/education.html" target="_blank" rel="noopener">Education &amp; Institutes</a>
+          </div>
+        </li>
+        <li><a href="../index.html#process">How We Work</a></li>
+        <li><a href="../index.html#about">About Us</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+917300963326" class="btn btn-outline">Call Us</a>
+      <a href="../index.html#contact" class="btn btn-primary">Book a Free Consultation</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#platforms">Services</a><span class="sep">/</span><span>Excel Automation</span></nav>
+    <div class="page-hero-inner">
+      <div>
+        <span class="badge"><span class="tile sm t-excel" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span> Excel Automation · VBA, Power Query & scripts</span>
+        <h1>Stop copy-pasting. <span class="hl">Automate</span> your spreadsheets.</h1>
+        <p class="lead">Many critical reports still live in Excel and Google Sheets. We automate them with VBA, Power Query, Office Scripts and Google Apps Script — so monthly MIS takes minutes, not days.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Get a Free Excel Automation Consultation <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#modules" class="btn btn-outline btn-lg">See what's included</a>
+        </div>
+        <div class="chip-row">
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>VBA macros</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Power Query</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Office Scripts</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Google Apps Script</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-head"><span class="tile lg t-excel" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div><h3>Excel Automation</h3><span>by Corelytic Technologies</span></div></div>
+        <ul class="panel-list">
+          <li>Import & clean data<span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg> Included</span></li>
+          <li>Merge multiple files<span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg> Included</span></li>
+          <li>Calculate & validate<span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg> Included</span></li>
+          <li>Generate MIS report<span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg> Included</span></li>
+          <li>Email to stakeholders<span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg> Included</span></li>
+        </ul>
+        <div class="floater"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9933" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><div><strong>Hours → minutes</strong>on every report</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="slide-over">
+<section class="section section-alt" id="overview">
+  <div class="container split">
+    <div class="prose">
+      <p class="eyebrow">Overview</p>
+      <h2 class="section-title">Why automate Excel?</h2>
+        <p>Spreadsheets are flexible, but manual work in them is slow and error-prone: downloading exports, merging files, fixing formats, rebuilding pivot tables and emailing the result — every week or month.</p>
+        <p>We automate those repetitive steps using the tools you already have: VBA macros and Power Query in Excel, Office Scripts for Excel on the web, and Google Apps Script for Google Sheets. Your team keeps working in a familiar tool — just much faster.</p>
+    </div>
+    <div class="benefit-box">
+      <h4>What automation changes</h4>
+      <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Reports that took hours run in a click</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Fewer formula and copy-paste errors</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Consistent formats every time</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Data pulled automatically from ERP exports or other sheets</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>A stepping stone towards a full ERP or BI setup</span></li>
+      </ul>
+      <a href="#contact" class="btn btn-dark">Discuss your requirement <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <p class="eyebrow center">What we do</p>
+    <h2 class="section-title center">Our spreadsheet automation services</h2>
+    <p class="section-sub center">Everything from the first workshop to long-term support — delivered by one accountable team.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h4>VBA Macros</h4><p>Automate repetitive Excel tasks — formatting, splitting, merging and emailing reports.</p></div>
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h4>Power Query Pipelines</h4><p>Repeatable import-and-transform steps that refresh with one click.</p></div>
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18H7z"/></svg></div><h4>Office Scripts & Power Automate</h4><p>Automation for Excel on the web and Microsoft 365.</p></div>
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h4>Google Apps Script</h4><p>Automated Google Sheets, form workflows and email alerts.</p></div>
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h4>Smart Templates</h4><p>Locked, validated templates for quotes, costing, payroll inputs and more.</p></div>
+      <div class="feature-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4>MIS & Management Reports</h4><p>Automated weekly/monthly MIS with charts and summaries.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="modules">
+  <div class="container">
+    <p class="eyebrow center">Scope</p>
+    <h2 class="section-title center">Things we commonly automate</h2>
+    <div class="module-grid">
+      <div class="module"><h5>Sales MIS</h5><p>Daily/weekly sales by region, product and rep.</p></div>
+      <div class="module"><h5>Stock reports</h5><p>Ageing, reorder and movement analysis.</p></div>
+      <div class="module"><h5>Receivables ageing</h5><p>Outstanding and follow-up lists.</p></div>
+      <div class="module"><h5>Payroll inputs</h5><p>Attendance and overtime consolidation.</p></div>
+      <div class="module"><h5>Bank reconciliation</h5><p>Matching statements with books.</p></div>
+      <div class="module"><h5>Data clean-up</h5><p>De-duplication and standardisation.</p></div>
+      <div class="module"><h5>File consolidation</h5><p>Merging many branch files into one.</p></div>
+      <div class="module"><h5>Email distribution</h5><p>Auto-sending reports to the right people.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="container">
+    <p class="eyebrow center">Our approach</p>
+    <h2 class="section-title center">How a Excel Automation project runs with us</h2>
+    <div class="process-track">
+      <div class="process-step"><div class="dot">01</div><h4>Discover</h4><p>Understand your process and goals for Excel Automation.</p></div>
+      <div class="process-step"><div class="dot">02</div><h4>Design</h4><p>Fit-gap analysis, solution blueprint and fixed-scope proposal.</p></div>
+      <div class="process-step"><div class="dot">03</div><h4>Build</h4><p>Configure, customise, integrate and migrate data.</p></div>
+      <div class="process-step"><div class="dot">04</div><h4>Train & Go-Live</h4><p>Role-wise training, UAT and a smooth cut-over.</p></div>
+      <div class="process-step"><div class="dot">05</div><h4>Support</h4><p>Hand-holding after launch and ongoing improvements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="usecases">
+  <div class="container">
+    <p class="eyebrow center">Use cases</p>
+    <h2 class="section-title center">Who it helps</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div><div><h4>Finance & accounts</h4><p>Reconciliations, ageing and closing reports.</p></div></div>
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><h4>Sales operations</h4><p>Targets vs actuals, incentive calculations.</p></div></div>
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div><h4>Supply chain</h4><p>Stock, purchase and dispatch trackers.</p></div></div>
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></div><div><h4>HR teams</h4><p>Attendance, leave and payroll inputs.</p></div></div>
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><div><h4>Founders & management</h4><p>One-click business MIS.</p></div></div>
+      <div class="why-card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div><div><h4>Institutes</h4><p>Fee, attendance and result sheets.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <p class="eyebrow center">FAQ</p>
+    <h2 class="section-title center">Excel Automation — frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Do we need any new software?</summary><p>Usually not. VBA and Power Query are built into desktop Excel, Office Scripts come with Microsoft 365, and Google Apps Script is free with Google Sheets.</p></details>
+      <details><summary>Will my team be able to run the automation?</summary><p>Yes. We add simple buttons or menus, write short instructions and train the users who'll run them.</p></details>
+      <details><summary>Can you automate reports from our ERP or Tally exports?</summary><p>Yes. We build Power Query or script pipelines that take your ERP/Tally exports and turn them into finished reports.</p></details>
+      <details><summary>Is this a replacement for an ERP?</summary><p>Not always. Automation is ideal when Excel is working but slow. When spreadsheets become the bottleneck, we'll tell you — and can help you move to ERPNext, Odoo or Zoho.</p></details>
+      <details><summary>How quickly can you deliver?</summary><p>Smaller automations are often delivered within days; larger MIS systems take a few weeks.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="container" aria-label="Call to action" style="margin-bottom:90px">
+  <div class="cta-band">
+    <div>
+      <h3>Let's plan your Excel Automation project</h3>
+      <p>Free 30-minute consultation · Fixed-scope proposal · No obligation</p>
+    </div>
+    <div class="actions">
+      <a href="#contact" class="btn btn-white btn-lg">Book Free Consultation</a>
+      <a href="tel:+917300963326" class="btn btn-ghost-light btn-lg">Call +91 73009 63326</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="related" style="padding-top:80px">
+  <div class="container">
+    <p class="eyebrow center">Related solutions</p>
+    <h2 class="section-title center">Often paired with Excel Automation</h2>
+    <div class="related-grid">
+      <a class="related" href="analytics.html"><span class="tile  t-bi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Power BI & Looker</strong><span>Dashboards & BI</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="custom-apps.html"><span class="tile  t-custom" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><div><strong>Custom Apps</strong><span>Web, mobile & integrations</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="erpnext.html"><span class="tile  t-erpnext" aria-hidden="true">E</span><div><strong>ERPNext</strong><span>Open-source ERP</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">Get In Touch</p>
+      <h2 class="section-title">Talk to our Excel Automation team</h2>
+      <p class="section-sub">No sales script — just a short call to understand your setup and whether we're the right fit. We reply within one business day.</p>
+      <div class="contact-details">
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.96.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.85.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><a href="tel:+917300963326">+91 73009 63326</a></div>
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a></div>
+        <div class="contact-item"><span class="ci" style="color:#93C5FD"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><a href="https://www.linkedin.com/in/sweta-sharma-b0b033387/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>India · Serving clients worldwide</span></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <h4>Book a free consultation</h4>
+      <div class="form-row">
+        <label>Full Name
+          <input type="text" name="name" required placeholder="Your name" autocomplete="name" />
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" required placeholder="10-digit mobile number" autocomplete="tel" />
+        </label>
+      </div>
+      <label>Work Email
+        <input type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+      </label>
+      <label>Which service are you interested in?
+        <select name="service">
+          <option>ERPNext</option>
+          <option>Salesforce</option>
+          <option>Zoho</option>
+          <option>Odoo</option>
+          <option>AWS & Cloud</option>
+          <option>Custom Apps</option>
+          <option selected>Excel Automation</option>
+          <option>Power BI & Looker</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Tell us about your requirement
+        <textarea name="message" rows="4" placeholder="What are you using today, and what's not working?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">Send Query</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="../index.html" class="brand light" aria-label="Corelytic Technologies — Home">
+      <img src="../assets/corelytic-icon-dark.svg" alt="" width="38" height="38" />
+      <span class="brand-name">Corelytic <span class="brand-accent">Technologies</span></span>
+    </a>
+      <p>ERP, CRM &amp; cloud solutions for growing businesses — ERPNext, Odoo, Salesforce, Zoho, AWS and custom apps, delivered by one accountable team.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="../services/erpnext.html">ERPNext</a>
+      <a href="../services/salesforce.html">Salesforce</a>
+      <a href="../services/zoho.html">Zoho</a>
+      <a href="../services/odoo.html">Odoo</a>
+      <a href="../services/aws-cloud.html">AWS & Cloud</a>
+      <a href="../services/custom-apps.html">Custom Apps</a>
+      <a href="../services/excel-automation.html">Excel Automation</a>
+      <a href="../services/analytics.html">Power BI & Looker</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="../index.html#about">About Us</a>
+      <a href="../index.html#process">How We Work</a>
+      <a href="../index.html#industries">Industries</a>
+      <a href="../index.html#why">Why Corelytic</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Get in Touch</h5>
+      <a href="tel:+917300963326">+91 73009 63326</a>
+      <a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sweta-sharma-b0b033387/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <span id="year">2026</span> Corelytic Technologies. All rights reserved.</p>
+      <p class="on-dark" style="display:flex;align-items:center;gap:10px;">Made in India · Built for the World <span class="tri light"><i></i><i></i><i></i></span></p>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/917300963326?text=Hi%20Corelytic%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 6.67 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.43 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.28l5.67-1.49a11.32 11.32 0 0 0 5.78 1.47h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg>
+</a>
+<script src="../script.js"></script>
+</body>
+</html>

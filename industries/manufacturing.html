@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ERP for Manufacturing Companies — ERPNext, Odoo | Corelytic Technologies</title>
+<meta name="description" content="ERP for manufacturers: BOMs, production planning, job cards, subcontracting, quality and costing on ERPNext or Odoo — implemented by Corelytic Technologies." />
+<meta property="og:title" content="ERP for Manufacturing Companies — ERPNext, Odoo | Corelytic Technologies" />
+<meta property="og:description" content="ERP for manufacturers: BOMs, production planning, job cards, subcontracting, quality and costing on ERPNext or Odoo — implemented by Corelytic Technologies." />
+<meta property="og:image" content="https://akashdataanalyst.github.io/corelytic-website/assets/og-cover.png" />
+<meta property="og:url" content="https://akashdataanalyst.github.io/corelytic-website/industries/manufacturing.html" />
+<meta name="theme-color" content="#0B1F3A" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css" />
+<link rel="stylesheet" href="industry.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which ERP is best for manufacturing — ERPNext or Odoo?","acceptedAnswer":{"@type":"Answer","text":"Both have strong manufacturing modules. ERPNext is fully open-source with deep BOM, subcontracting and costing; Odoo has a polished MRP with work centres and a broader app catalogue. We recommend after studying your process."}},{"@type":"Question","name":"Can you handle job work / subcontracting?","acceptedAnswer":{"@type":"Answer","text":"Yes. We set up subcontracting so material sent to job workers and finished goods received back are tracked with stock and accounting."}},{"@type":"Question","name":"Can shop-floor staff use it on tablets or phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Job cards and stock entries work in a browser on tablets and phones, and we can build simplified screens for operators."}},{"@type":"Question","name":"Do you migrate our existing BOMs and item masters?","acceptedAnswer":{"@type":"Answer","text":"Yes. We migrate items, BOMs, opening stock and open orders from Excel, Tally or your old system."}}]}</script>
+</head>
+<body class="ind-page" style="--ind:#EA7A0B;--ind-soft:#FFF4EA">
+<div class="topbar on-dark">
+  <div class="container">
+    <div class="topbar-tag"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span> Made in India · Built for the World</div>
+    <div class="topbar-links">
+      <a href="tel:+917300963326">+91 73009 63326</a>
+      <a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand" aria-label="Corelytic Technologies — Home">
+      <img src="../assets/corelytic-icon-light.svg" alt="" width="38" height="38" />
+      <span class="brand-name">Corelytic <span class="brand-accent">Technologies</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="../index.html#platforms">Services <svg class="chev" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="mega">
+          <a href="../services/erpnext.html"><span class="tile sm t-erpnext" aria-hidden="true">E</span><span><strong>ERPNext</strong><span class="desc">Implementation, customisation & support</span></span></a>
+          <a href="../services/salesforce.html"><span class="tile sm t-salesforce" aria-hidden="true">S</span><span><strong>Salesforce</strong><span class="desc">Sales Cloud, Service Cloud & automation</span></span></a>
+          <a href="../services/zoho.html"><span class="tile sm t-zoho" aria-hidden="true">Z</span><span><strong>Zoho</strong><span class="desc">Zoho CRM, Books, Inventory & Zoho One</span></span></a>
+          <a href="../services/odoo.html"><span class="tile sm t-odoo" aria-hidden="true">O</span><span><strong>Odoo</strong><span class="desc">Odoo Community & Enterprise setup</span></span></a>
+          <a href="../services/aws-cloud.html"><span class="tile sm t-aws" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18H7z"/></svg></span><span><strong>AWS & Cloud</strong><span class="desc">Hosting, migration, backups & DevOps</span></span></a>
+          <a href="../services/custom-apps.html"><span class="tile sm t-custom" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>Custom Apps</strong><span class="desc">Frappe apps, portals, APIs & mobile</span></span></a>
+          <a href="../services/excel-automation.html"><span class="tile sm t-excel" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><strong>Excel Automation</strong><span class="desc">VBA, Power Query & Google Sheets scripts</span></span></a>
+          <a href="../services/analytics.html"><span class="tile sm t-bi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Power BI & Looker</strong><span class="desc">Power BI & Looker Studio dashboards</span></span></a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="../index.html#industries">Industries <svg class="chev" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+          <div class="mini-list">
+            <a href="../industries/manufacturing.html" target="_blank" rel="noopener">Manufacturing</a>
+            <a href="../industries/retail-ecommerce.html" target="_blank" rel="noopener">Retail &amp; E-commerce</a>
+            <a href="../industries/pharma-healthcare.html" target="_blank" rel="noopener">Pharma &amp; Healthcare</a>
+            <a href="../industries/fmcg.html" target="_blank" rel="noopener">FMCG</a>
+            <a href="../industries/logistics-distribution.html" target="_blank" rel="noopener">Logistics &amp; Distribution</a>
+            <a href="../industries/professional-services.html" target="_blank" rel="noopener">Professional Services</a>
+            <a href="../industries/education.html" target="_blank" rel="noopener">Education &amp; Institutes</a>
+          </div>
+        </li>
+        <li><a href="../index.html#process">How We Work</a></li>
+        <li><a href="../index.html#about">About Us</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+917300963326" class="btn btn-outline">Call Us</a>
+      <a href="../index.html#contact" class="btn btn-primary">Book a Free Consultation</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#industries">Industries</a><span class="sep">/</span><span>Manufacturing</span></nav>
+    <div class="page-hero-inner">
+      <div>
+        <span class="badge"><span class="tile sm t-erpnext" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V6l6 3v12H3z"/></svg></span> Industry · Manufacturing</span>
+        <h1>ERP built for the <span class="hl">shop floor</span></h1>
+        <p class="lead">From raw material to finished goods — plan production, track every job card, control scrap and know your true cost per unit, all in one connected system.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Talk to an Industry Expert <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#flow" class="btn btn-outline btn-lg">See how it works</a>
+        </div>
+        <div class="chip-row">
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Multi-level BOMs</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Production planning</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Job cards & routing</span>
+        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg>Subcontracting</span>
+        </div>
+      </div>
+      <div class="ind-scene">
+        <div class="scene-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene-title">Plant 1 · Cable extrusion line</span><span class="live"><b></b>Live</span></div>
+        <div class="scene-art photo">
+        <img class="scene-photo" src="https://images.unsplash.com/photo-1717386255773-1e3037c81788?auto=format&fit=crop&w=1200&h=760&q=75" alt="Extrusion production line inside a modern factory" width="1200" height="760" fetchpriority="high"><div class="scene-shade" aria-hidden="true"></div><div class="pin" style="left:5%;top:8%;animation-delay:0.3s"><b></b><span><strong>Extrusion line 2</strong>Running · WO-0142 · 68%</span></div><div class="pin" style="left:56%;top:40%;animation-delay:0.55s"><b></b><span><strong>Zone temperature</strong>185°C · within range</span></div><div class="pin" style="left:8%;top:66%;animation-delay:0.8s"><b></b><span><strong>Next QC check</strong>Drum D-118 in 12 min</span></div>
+        </div>
+        <div class="scene-toast show" data-toasts="[&quot;Material Request MR-0091 raised for PVC compound&quot;, &quot;WO-0142 · Extrusion 68% complete&quot;, &quot;QC passed · Drum D-118 · 500 m&quot;, &quot;Reorder alert: Copper rod 8 mm below minimum&quot;]" aria-live="off"><i>✓</i><span>Material Request MR-0091 raised for PVC compound</span></div>
+        <div class="scene-kpis"><div><span>Work order WO-0142</span><strong><em data-to="68" data-dec="0">68</em>%</strong><div class="bar"><i style="--w:68%"></i></div></div><div><span>Output today</span><strong><em data-to="12480" data-dec="0">12480</em> m</strong><div class="bar"><i style="--w:82%"></i></div></div><div><span>Scrap rate</span><strong><em data-to="1.8" data-dec="1">1.8</em>%</strong><div class="bar"><i style="--w:18%"></i></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="slide-over">
+<div class="seg-strip" aria-label="Who this is for">
+  <div class="container">
+    <span class="seg-label">Built for</span>
+    <div class="seg-marquee"><div class="seg-track"><span>Polymer &amp; Plastics</span><span>Wire &amp; Cable</span><span>Engineering &amp; Machining</span><span>Packaging</span><span>Textiles &amp; Garments</span><span>Food Processing</span><span>Auto Components</span><span>Electrical &amp; Electronics</span><span>Chemicals</span><span>Furniture &amp; Woodwork</span><span aria-hidden="true">Polymer &amp; Plastics</span><span aria-hidden="true">Wire &amp; Cable</span><span aria-hidden="true">Engineering &amp; Machining</span><span aria-hidden="true">Packaging</span><span aria-hidden="true">Textiles &amp; Garments</span><span aria-hidden="true">Food Processing</span><span aria-hidden="true">Auto Components</span><span aria-hidden="true">Electrical &amp; Electronics</span><span aria-hidden="true">Chemicals</span><span aria-hidden="true">Furniture &amp; Woodwork</span></div></div>
+  </div>
+</div>
+<section class="section section-alt" id="challenges">
+  <div class="container">
+    <p class="eyebrow center">Challenges</p>
+    <h2 class="section-title center">Problems we hear from Manufacturing businesses</h2>
+    <div class="feature-grid ind-problems">
+      <div class="feature-card"><div class="ico" style="background:#FFF1E6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA7A0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 17H2L12 3z"/><path d="M12 10v4M12 17.5v.1"/></svg></div><h4>Stock-outs stop the line</h4><p>Raw material shortages are found only when production is already waiting.</p></div>
+      <div class="feature-card"><div class="ico" style="background:#FFF1E6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA7A0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>No live shop-floor status</h4><p>Supervisors chase updates on paper and WhatsApp instead of a dashboard.</p></div>
+      <div class="feature-card"><div class="ico" style="background:#FFF1E6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA7A0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 16l4-6 4 3 5-8"/></svg></div><h4>Unknown true cost</h4><p>Material, labour and overhead costs are not tied back to each batch or order.</p></div>
+      <div class="feature-card"><div class="ico" style="background:#FFF1E6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA7A0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg></div><h4>Disconnected departments</h4><p>Sales promises dates that production and purchase cannot see or meet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section ind-flow" id="flow">
+  <div class="container" data-flow-root>
+    <p class="eyebrow center">How it works</p>
+    <h2 class="section-title center">From raw material to a dispatched order — step by step</h2>
+    <p class="section-sub center">Tap any step to see what happens and exactly what the ERP records — or just let it play.</p>
+    <div class="flow-track" role="tablist" aria-label="Process steps">
+      <span class="flow-progress" aria-hidden="true"></span>
+      <button type="button" class="flow-step is-active" role="tab" aria-selected="true"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6"/></svg></span><span class="fs-num">01</span><span class="fs-title">Sales order</span></button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="fs-num">02</span><span class="fs-title">Material planning</span></button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="fs-num">03</span><span class="fs-title">Production</span></button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="fs-num">04</span><span class="fs-title">Quality check</span></button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="fs-num">05</span><span class="fs-title">Dispatch</span></button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false"><span class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="fs-num">06</span><span class="fs-title">Cost &amp; profit</span></button>
+      
+    </div>
+    <div class="flow-panels">
+      <div class="flow-panel is-active" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 01 of 06</span>
+          <h3>Sales order</h3>
+          <p>A customer orders 5 km of 4-core copper cable. Sales checks stock and machine capacity before promising a date.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>No more promising dates the factory cannot meet.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Sales Order SO-0412</strong><ul><li>Customer, item, quantity &amp; rate</li><li>Delivery date checked against capacity</li><li>Advance / credit limit checked</li></ul></div>
+      </div>
+      <div class="flow-panel" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 02 of 06</span>
+          <h3>Material planning</h3>
+          <p>The ERP reads the BOM — copper rod, PVC compound, master-batch — and finds what is short.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Shortages are known days before the line stops.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Material Request MR-0091</strong><ul><li>BOM exploded for 5,000 m</li><li>Shortfall auto-raised to Purchase</li><li>Supplier PO with expected date</li></ul></div>
+      </div>
+      <div class="flow-panel" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 03 of 06</span>
+          <h3>Production</h3>
+          <p>Work order runs through drawing → stranding → extrusion → coiling. Operators update job cards on a tablet.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Supervisor sees every machine on one screen.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Work Order WO-0142</strong><ul><li>Job card per machine &amp; shift</li><li>Actual time, output and scrap</li><li>Material consumed from store</li></ul></div>
+      </div>
+      <div class="flow-panel" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 04 of 06</span>
+          <h3>Quality check</h3>
+          <p>Spark test, conductor resistance and insulation thickness are recorded against the batch.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Every drum has a QC record you can show the customer.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Quality Inspection QI-0330</strong><ul><li>Parameters with accept / reject range</li><li>Pass, fail or rework decision</li><li>Linked to batch &amp; drum number</li></ul></div>
+      </div>
+      <div class="flow-panel" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 05 of 06</span>
+          <h3>Dispatch</h3>
+          <p>Drums are labelled with batch and length; invoice and e-way bill go out in one click.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Billing the same day goods leave the gate.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Delivery Note + Sales Invoice</strong><ul><li>Batch / drum-wise packing list</li><li>GST invoice &amp; e-way bill</li><li>Stock and accounts updated together</li></ul></div>
+      </div>
+      <div class="flow-panel" role="tabpanel">
+        <div>
+          <span class="fp-step">Step 06 of 06</span>
+          <h3>Cost &amp; profit</h3>
+          <p>Actual copper, PVC, power and labour per metre are compared with the plan.</p>
+          <p class="fp-win"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>You finally know which product really makes money.</span></p>
+        </div>
+        <div class="erp-doc"><span class="doc-tag">What the ERP records</span><strong>Costing &amp; Profit Dashboard</strong><ul><li>Planned vs actual cost per unit</li><li>Scrap % by machine &amp; operator</li><li>Profit per order and per customer</li></ul></div>
+      </div>
+      
+    </div>
+    <div class="flow-controls"><button type="button" data-flow-prev>&larr; Previous</button><button type="button" data-flow-play>❚❚ Pause</button><button type="button" data-flow-next>Next &rarr;</button></div>
+  </div>
+</section>
+
+<section class="section section-alt ind-compare" id="before-after">
+  <div class="container">
+    <p class="eyebrow center">Before vs after</p>
+    <h2 class="section-title center">What changes for your Manufacturing business</h2>
+    <div class="ba-head"><div class="b">Today — Excel, paper &amp; WhatsApp</div><div></div><div class="a">After Corelytic ERP</div></div>
+    <div class="ba-rows">
+      <div class="ba-row"><div class="before"><span class="mk">✕</span>Stock checked by walking to the store</div><div class="arrow"><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="after"><span class="mk">✓</span>Live raw-material stock with reorder alerts</div></div>
+      <div class="ba-row"><div class="before"><span class="mk">✕</span>Job status asked on WhatsApp and phone</div><div class="arrow"><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="after"><span class="mk">✓</span>Every machine’s job card visible on one screen</div></div>
+      <div class="ba-row"><div class="before"><span class="mk">✕</span>Scrap written in a register — if at all</div><div class="arrow"><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="after"><span class="mk">✓</span>Scrap % per machine, shift and operator</div></div>
+      <div class="ba-row"><div class="before"><span class="mk">✕</span>Costing done in Excel at month-end</div><div class="arrow"><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="after"><span class="mk">✓</span>Cost per unit calculated automatically</div></div>
+      <div class="ba-row"><div class="before"><span class="mk">✕</span>Sales promises delivery dates blindly</div><div class="arrow"><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="after"><span class="mk">✓</span>Dates based on real stock and capacity</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section" id="solution">
+  <div class="container">
+    <p class="eyebrow center">Solution</p>
+    <h2 class="section-title center">How we run manufacturing on ERP</h2>
+    <div class="module-grid">
+      <div class="module"><h5>Bill of Materials</h5><p>Multi-level BOMs with alternates, scrap % and versioning.</p></div>
+      <div class="module"><h5>Production Planning</h5><p>Plan from sales orders or forecast; auto-raise material requests.</p></div>
+      <div class="module"><h5>Work Orders & Job Cards</h5><p>Operations, workstations, time logs and output per job.</p></div>
+      <div class="module"><h5>Subcontracting</h5><p>Send material to job workers and receive finished goods back.</p></div>
+      <div class="module"><h5>Quality Inspection</h5><p>Incoming, in-process and final QC with parameters.</p></div>
+      <div class="module"><h5>Inventory & Batches</h5><p>Multi-warehouse, batch and serial tracking end to end.</p></div>
+      <div class="module"><h5>Costing</h5><p>Actual vs planned cost per work order and per unit.</p></div>
+      <div class="module"><h5>Maintenance</h5><p>Preventive maintenance schedules for machines.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="stack">
+  <div class="container">
+    <p class="eyebrow center">Recommended platforms</p>
+    <h2 class="section-title center">What we typically use for Manufacturing</h2>
+    <p class="section-sub center">Platform-neutral advice — we recommend what fits your process and budget.</p>
+    <div class="related-grid ind-stack">
+      <a class="related" href="../services/erpnext.html" target="_blank" rel="noopener"><span class="tile  t-erpnext" aria-hidden="true">E</span><div><strong>ERPNext</strong><span>Open-source ERP</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="../services/odoo.html" target="_blank" rel="noopener"><span class="tile  t-odoo" aria-hidden="true">O</span><div><strong>Odoo</strong><span>Modular business apps</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="../services/analytics.html" target="_blank" rel="noopener"><span class="tile  t-bi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Power BI & Looker</strong><span>Dashboards & BI</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="../services/custom-apps.html" target="_blank" rel="noopener"><span class="tile  t-custom" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><div><strong>Custom Apps</strong><span>Web, mobile & integrations</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="container split">
+    <div class="prose">
+      <figure class="ex-photo"><img src="https://images.unsplash.com/photo-1664117291466-45da775ec1d4?auto=format&fit=crop&w=900&h=520&q=75" alt="Cable drums stacked at a cable manufacturing site" width="900" height="520" loading="lazy"><figcaption>Photo: Unsplash</figcaption></figure>
+      <p class="eyebrow">Example</p>
+      <h2 class="section-title">A typical manufacturing rollout</h2>
+        <p>A mid-sized engineering unit runs purchase in Excel, production on paper job cards and accounts in a separate tool. Month-end costing takes a week and is still a guess.</p>
+        <p>We map their products into multi-level BOMs, set up work orders with routing for each machine, and connect purchase, stock and accounts in ERPNext. Supervisors update job cards from a tablet on the floor, and a Power BI dashboard shows output, scrap and delays daily.</p>
+      <p class="note">Illustrative example based on common manufacturing requirements.</p>
+    </div>
+    <div class="benefit-box">
+      <h4>What changes after go-live</h4>
+      <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Material shortages flagged before production starts</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Live status of every work order</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>Cost per unit calculated automatically</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4"/></svg><span>One system for sales, production, purchase and accounts</span></li>
+      </ul>
+      <a href="#contact" class="btn btn-dark">Discuss your requirement <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="process">
+  <div class="container">
+    <p class="eyebrow center">Our approach</p>
+    <h2 class="section-title center">How a Manufacturing project runs with us</h2>
+    <div class="process-track">
+      <div class="process-step"><div class="dot">01</div><h4>Discover</h4><p>Understand how your manufacturing business runs today.</p></div>
+      <div class="process-step"><div class="dot">02</div><h4>Design</h4><p>Fit-gap analysis, solution blueprint and fixed-scope proposal.</p></div>
+      <div class="process-step"><div class="dot">03</div><h4>Build</h4><p>Configure, customise, integrate and migrate data.</p></div>
+      <div class="process-step"><div class="dot">04</div><h4>Train &amp; Go-Live</h4><p>Role-wise training, UAT and a smooth cut-over.</p></div>
+      <div class="process-step"><div class="dot">05</div><h4>Support</h4><p>Hand-holding after launch and ongoing improvements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <p class="eyebrow center">FAQ</p>
+    <h2 class="section-title center">Manufacturing — frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Which ERP is best for manufacturing — ERPNext or Odoo?</summary><p>Both have strong manufacturing modules. ERPNext is fully open-source with deep BOM, subcontracting and costing; Odoo has a polished MRP with work centres and a broader app catalogue. We recommend after studying your process.</p></details>
+      <details><summary>Can you handle job work / subcontracting?</summary><p>Yes. We set up subcontracting so material sent to job workers and finished goods received back are tracked with stock and accounting.</p></details>
+      <details><summary>Can shop-floor staff use it on tablets or phones?</summary><p>Yes. Job cards and stock entries work in a browser on tablets and phones, and we can build simplified screens for operators.</p></details>
+      <details><summary>Do you migrate our existing BOMs and item masters?</summary><p>Yes. We migrate items, BOMs, opening stock and open orders from Excel, Tally or your old system.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="container" aria-label="Call to action" style="margin-bottom:90px">
+  <div class="cta-band">
+    <div>
+      <h3>Let's plan your Manufacturing system</h3>
+      <p>Free 30-minute consultation · Fixed-scope proposal · No obligation</p>
+    </div>
+    <div class="actions">
+      <a href="#contact" class="btn btn-white btn-lg">Book Free Consultation</a>
+      <a href="tel:+917300963326" class="btn btn-ghost-light btn-lg">Call +91 73009 63326</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="related" style="padding-top:80px">
+  <div class="container">
+    <p class="eyebrow center">Other industries</p>
+    <h2 class="section-title center">Explore other industries</h2>
+    <div class="related-grid">
+      <a class="related" href="retail-ecommerce.html"><span class="tile" style="background:#DB2777" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6"/></svg></span><div><strong>Retail &amp; E-commerce</strong><span>One stock across store, website and marketplaces</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="pharma-healthcare.html"><span class="tile" style="background:#0D9488" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9 9l6 6"/></svg></span><div><strong>Pharma &amp; Healthcare</strong><span>Batch, expiry, QC release and FEFO</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="fmcg.html"><span class="tile" style="background:#16A34A" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>FMCG</strong><span>Distributors, schemes, salesman app and secondary sales visibility</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="logistics-distribution.html"><span class="tile" style="background:#2563EB" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><strong>Logistics &amp; Distribution</strong><span>Bin-level warehouse, dispatch, live trips and proof of delivery</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="professional-services.html"><span class="tile" style="background:#7C3AED" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg></span><div><strong>Professional Services</strong><span>Projects, timesheets, resourcing and billing</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="related" href="education.html"><span class="tile" style="background:#4F46E5" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><div><strong>Education &amp; Institutes</strong><span>Admissions, fees, attendance, exams and parent app for colleges &amp; schools</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">Get In Touch</p>
+      <h2 class="section-title">Talk to our Manufacturing team</h2>
+      <p class="section-sub">No sales script — just a short call to understand your setup and whether we're the right fit. We reply within one business day.</p>
+      <div class="contact-details">
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.96.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.85.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><a href="tel:+917300963326">+91 73009 63326</a></div>
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a></div>
+        <div class="contact-item"><span class="ci" style="color:#93C5FD"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><a href="https://www.linkedin.com/in/sweta-sharma-b0b033387/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+        <div class="contact-item"><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>India · Serving clients worldwide</span></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <h4>Book a free consultation</h4>
+      <div class="form-row">
+        <label>Full Name
+          <input type="text" name="name" required placeholder="Your name" autocomplete="name" />
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" required placeholder="10-digit mobile number" autocomplete="tel" />
+        </label>
+      </div>
+      <label>Work Email
+        <input type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+      </label>
+      <label>Which service are you interested in?
+        <select name="service">
+          <option>ERPNext</option>
+          <option>Salesforce</option>
+          <option>Zoho</option>
+          <option>Odoo</option>
+          <option>AWS & Cloud</option>
+          <option>Custom Apps</option>
+          <option>Excel Automation</option>
+          <option>Power BI & Looker</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Tell us about your requirement
+        <textarea name="message" rows="4" placeholder="What are you using today, and what's not working?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">Send Query</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="../index.html" class="brand light" aria-label="Corelytic Technologies — Home">
+      <img src="../assets/corelytic-icon-dark.svg" alt="" width="38" height="38" />
+      <span class="brand-name">Corelytic <span class="brand-accent">Technologies</span></span>
+    </a>
+      <p>ERP, CRM &amp; cloud solutions for growing businesses — ERPNext, Odoo, Salesforce, Zoho, AWS and custom apps, delivered by one accountable team.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="../services/erpnext.html">ERPNext</a>
+      <a href="../services/salesforce.html">Salesforce</a>
+      <a href="../services/zoho.html">Zoho</a>
+      <a href="../services/odoo.html">Odoo</a>
+      <a href="../services/aws-cloud.html">AWS & Cloud</a>
+      <a href="../services/custom-apps.html">Custom Apps</a>
+      <a href="../services/excel-automation.html">Excel Automation</a>
+      <a href="../services/analytics.html">Power BI & Looker</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="../index.html#about">About Us</a>
+      <a href="../index.html#process">How We Work</a>
+      <a href="../index.html#industries">Industries</a>
+      <a href="../index.html#why">Why Corelytic</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Get in Touch</h5>
+      <a href="tel:+917300963326">+91 73009 63326</a>
+      <a href="mailto:gridcellsolutions@gmail.com">gridcellsolutions@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sweta-sharma-b0b033387/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <span id="year">2026</span> Corelytic Technologies. All rights reserved.</p>
+      <p class="on-dark" style="display:flex;align-items:center;gap:10px;">Made in India · Built for the World <span class="tri light"><i></i><i></i><i></i></span></p>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/917300963326?text=Hi%20Corelytic%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 6.67 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.43 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.28l5.67-1.49a11.32 11.32 0 0 0 5.78 1.47h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg>
+</a>
+<script src="industry.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>
