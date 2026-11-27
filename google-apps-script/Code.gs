@@ -7,7 +7,7 @@
  * SETUP STEPS (see README.md for the full walkthrough):
  * 1. Create a new Google Sheet. Rename the first tab to "Leads".
  *    In row 1, add these headers exactly:
- *    Timestamp | Name | Phone | Email | Service | Message
+ *    Timestamp | Name | Phone | Email | Service | Message | Page
  * 2. In that Sheet, go to Extensions > Apps Script.
  * 3. Delete any starter code and paste this whole file in.
  * 4. Click Deploy > New deployment > select type "Web app".
@@ -15,32 +15,61 @@
  *    - Who has access: Anyone
  * 5. Click Deploy, authorize the permissions when asked.
  * 6. Copy the Web App URL it gives you.
- * 7. Paste that URL into GOOGLE_SCRIPT_URL inside script.js
+ * 7. Paste that URL into GOOGLE_SCRIPT_URL inside script.js AND home.js
  *    on the website.
+ *
+ * UPDATING AN EXISTING DEPLOYMENT (keeps the same URL):
+ * Deploy > Manage deployments > pencil icon > Version: "New version" > Deploy.
  */
+
+function clean_(value, maxLen) {
+  return String(value || '').trim().slice(0, maxLen);
+}
+
+function reply_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 function doPost(e) {
   try {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
     const data = JSON.parse(e.postData.contents);
 
-    sheet.appendRow([
-      data.submittedAt || new Date().toISOString(),
-      data.name || '',
-      data.phone || '',
-      data.email || '',
-      data.service || '',
-      data.message || ''
-    ]);
+    // Honeypot: the hidden "website" field is only ever filled in by bots.
+    if (data.website) return reply_({ result: 'success' });
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ result: 'success' }))
-      .setMimeType(ContentService.MimeType.JSON);
+    const name = clean_(data.name, 120);
+    const phone = clean_(data.phone, 30);
+    const email = clean_(data.email, 160);
+    if (!name || !phone || !email) {
+      return reply_({ result: 'error', message: 'Name, phone and email are required.' });
+    }
+
+    // A leading = + - @ would make Sheets treat the text as a formula.
+    const safe = v => (/^[=+\-@]/.test(v) ? "'" + v : v);
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
+      sheet.appendRow([
+        clean_(data.submittedAt, 40) || new Date().toISOString(),
+        safe(name),
+        safe(phone),
+        safe(email),
+        safe(clean_(data.service, 60)),
+        safe(clean_(data.message, 5000)),
+        safe(clean_(data.page, 200))
+      ]);
+    } finally {
+      lock.releaseLock();
+    }
+
+    return reply_({ result: 'success' });
 
   } catch (error) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ result: 'error', message: error.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return reply_({ result: 'error', message: error.toString() });
   }
 }
 
