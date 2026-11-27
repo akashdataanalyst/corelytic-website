@@ -21,7 +21,8 @@
   // Lakshmi Puja (main Diwali day) and Rangwali Holi, as YYYY: 'MM-DD'
   const DIWALI = { 2026: '11-08', 2027: '10-29', 2028: '10-17', 2029: '11-05', 2030: '10-26',
                    2031: '11-14', 2032: '11-02', 2033: '10-22', 2034: '11-10' };
-  const HOLI = { 2027: '03-22', 2028: '03-11', 2029: '03-01', 2030: '03-20' };
+  const HOLI = { 2027: '03-22', 2028: '03-11', 2029: '03-01', 2030: '03-20',
+                 2031: '03-10', 2032: '03-27', 2033: '03-16', 2034: '03-05' };
 
   const nextYear = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
   const FESTIVALS = {
