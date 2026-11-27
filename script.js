@@ -2,6 +2,14 @@
 // Corelytic Technologies — site script
 // =========================================================
 
+// Festival effects + form-success celebration (assets/festive.js)
+(function () {
+  const s = document.createElement('script');
+  s.src = new URL('assets/festive.js', document.currentScript.src).href;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
 // 1. Mobile nav toggle
 const navToggle = document.getElementById('navToggle');
 const mainNav = document.getElementById('mainNav');
@@ -108,6 +116,7 @@ if (form) {
       statusEl.textContent = 'Thanks! We\'ve received your query and will reply within one business day.';
       statusEl.className = 'form-status success';
       form.reset();
+      if (window.CorelyticFestive) window.CorelyticFestive.celebrate();
     } catch (err) {
       statusEl.textContent = 'Something went wrong. Please email us directly at ' + CONTACT_EMAIL + '.';
       statusEl.className = 'form-status error';
