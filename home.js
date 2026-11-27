@@ -101,7 +101,7 @@ document.querySelectorAll('.main-nav a:not(.has-dropdown > a)').forEach(link => 
   const term = document.getElementById('aiTerm');
   const lines = [
     'Syncing ERPNext stock ledger…  ✓',
-    'Training sales forecast model…  ✓',
+    'Generating GST e-invoices…  ✓',
     'Deploying app on AWS Mumbai…  ✓',
     'Auto-assigning 24 Zoho leads…  ✓',
     'Refreshing Power BI dashboard…  ✓',
@@ -150,6 +150,13 @@ const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
 
+// Hidden "website" field (honeypot): people never see it, spam bots fill it in.
+const hpField = document.createElement('input');
+hpField.type = 'text'; hpField.name = 'website'; hpField.tabIndex = -1; hpField.autocomplete = 'off';
+hpField.setAttribute('aria-hidden', 'true');
+hpField.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+form.appendChild(hpField);
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
@@ -162,6 +169,16 @@ form.addEventListener('submit', async (e) => {
   const formData = new FormData(form);
   const payload = Object.fromEntries(formData.entries());
   payload.submittedAt = new Date().toISOString();
+  payload.page = location.pathname;
+
+  // Bot filled the hidden field: pretend it worked, send nothing.
+  if (payload.website) {
+    statusEl.textContent = 'Thanks! We\'ve received your query and will reply within one business day.';
+    statusEl.className = 'form-status success';
+    form.reset();
+    return;
+  }
+  delete payload.website;
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
@@ -169,14 +186,16 @@ form.addEventListener('submit', async (e) => {
   statusEl.className = 'form-status';
 
   try {
-    await fetch(GOOGLE_SCRIPT_URL, {
+    // text/plain keeps this a "simple" request (no CORS preflight). Apps Script sends
+    // CORS headers on its reply, so we can check the row was really saved.
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
-      mode: 'no-cors', // Apps Script web apps don't return CORS headers by default
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.result !== 'success') throw new Error(out.message || 'Save failed');
 
-    // no-cors mode means we can't read the response, so we optimistically assume success
     statusEl.textContent = 'Thanks! We\'ve received your query and will reply within one business day.';
     statusEl.className = 'form-status success';
     form.reset();
