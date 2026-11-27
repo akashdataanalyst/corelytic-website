@@ -88,23 +88,23 @@
   }
 
   // ---------- effects ----------
-  const CRACKER = ['#FFD166', '#FF9933', '#EF476F', '#06D6A0', '#4CC9F0', '#F72585', '#FFFFFF'];
+  const CRACKER = ['#FFB703', '#FF6B00', '#EF476F', '#06D6A0', '#1D5FD6', '#F72585', '#8B5CF6'];
   function spark(x, y, color, speed) {
     const a = rand(0, Math.PI * 2), v = rand(speed * 0.35, speed);
-    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: rand(0.012, 0.022), color, r: rand(1.4, 2.6),
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: rand(0.012, 0.022), color, r: rand(1.8, 3.2),
       update(p) { p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045; p.x += p.vx; p.y += p.vy; p.life -= p.decay; if (p.life <= 0) p.dead = true; },
-      draw(p) { ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+      draw(p) { ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 10;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = 1; } });
   }
   function burst(x, y, palette) {
-    const n = small() ? 45 : 75, c1 = pick(palette), c2 = pick(palette);
+    const n = small() ? 60 : 95, c1 = pick(palette), c2 = pick(palette);
     for (let i = 0; i < n; i++) spark(x, y, i % 3 ? c1 : c2, rand(4, 7));
   }
   function rocket(palette) {
     const x = rand(W * 0.15, W * 0.85), targetY = rand(H * 0.12, H * 0.45);
     parts.push({ x, y: H + 10, vy: -rand(9, 12.5), color: pick(palette),
       update(p) { p.y += p.vy; p.vy += 0.12; if (p.y <= targetY || p.vy >= -1.5) { p.dead = true; burst(p.x, p.y, palette); } },
-      draw(p) { ctx.fillStyle = '#FFE8A3'; ctx.globalAlpha = 0.9; ctx.fillRect(p.x - 1.2, p.y, 2.4, 10); ctx.globalAlpha = 1; } });
+      draw(p) { ctx.fillStyle = p.color; ctx.globalAlpha = 0.9; ctx.fillRect(p.x - 1.2, p.y, 2.4, 10); ctx.globalAlpha = 1; } });
   }
   function fireworks(ms, palette) {
     let next = 0;
@@ -129,12 +129,12 @@
   }
 
   function snow(ms) {
-    const max = small() ? 45 : 90;
+    const max = small() ? 70 : 130;
     start(() => {
-      if (parts.length < max && Math.random() < 0.35) {
-        parts.push({ x: rand(0, W), y: -8, r: rand(1.5, 4), vy: rand(0.5, 1.4), drift: rand(0, 6.28), a: rand(0.55, 0.95),
+      if (parts.length < max && Math.random() < 0.5) {
+        parts.push({ x: rand(0, W), y: -8, r: rand(2, 5), vy: rand(0.6, 1.5), drift: rand(0, 6.28), a: rand(0.6, 1),
           update(p) { p.drift += 0.012; p.x += Math.sin(p.drift) * 0.5; p.y += p.vy; if (p.y > H + 10) p.dead = true; },
-          draw(p) { ctx.globalAlpha = p.a; ctx.fillStyle = '#FFFFFF'; ctx.shadowColor = '#9DBCF5'; ctx.shadowBlur = 6;
+          draw(p) { ctx.globalAlpha = p.a; ctx.fillStyle = '#A9C6F5'; ctx.shadowColor = '#5B8DEF'; ctx.shadowBlur = 4;
             ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = 1; } });
       }
     }, ms);
@@ -147,25 +147,25 @@
       update(p) { p.r += (p.max - p.r) * 0.05; p.life -= 0.009; if (p.life <= 0) p.dead = true; },
       draw(p) { const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
         g.addColorStop(0, p.color); g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = Math.max(p.life, 0) * 0.45; ctx.fillStyle = g;
+        ctx.globalAlpha = Math.max(p.life, 0) * 0.65; ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; } });
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 40; i++) {
       const a = rand(0, 6.28), v = rand(1, 5);
-      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(1.5, 3.5), life: 1, color,
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(2, 4.5), life: 1, color,
         update(p) { p.vx *= 0.96; p.vy = p.vy * 0.96 + 0.03; p.x += p.vx; p.y += p.vy; p.life -= 0.012; if (p.life <= 0) p.dead = true; },
         draw(p) { ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill(); ctx.globalAlpha = 1; } });
     }
   }
   function colours(ms) {
     let next = 0;
-    start(now => { if (now >= next) { gulalCloud(); next = now + rand(220, 520); } }, ms);
+    start(now => { if (now >= next) { gulalCloud(); next = now + rand(150, 350); } }, ms);
   }
 
   const TRICOLOUR = ['#FF9933', '#FFFFFF', '#138808', '#000080'];
   const EFFECTS = {
     snow:      () => snow(20000),
     fireworks: () => fireworks(9000, CRACKER),
-    crackers:  () => fireworks(9000, ['#FFD166', '#FF9933', '#FFB703', '#EF476F', '#FFFFFF']),
+    crackers:  () => fireworks(9000, ['#FF6B00', '#FFB703', '#E63946', '#F72585', '#D97706', '#7B2CBF']),
     colours:   () => colours(8000),
     tricolour: () => { cannons(TRICOLOUR, small() ? 90 : 160); rainConfetti(5000, TRICOLOUR); }
   };
