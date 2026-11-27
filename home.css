@@ -255,7 +255,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .header-cta{display:none;}
   .nav-toggle{display:flex;}
   .hero-inner{grid-template-columns:1fr;}
-  .hero-visual{height:300px; order:-1;}
+  .hero-visual{height:300px;}
   .why-grid, .about-grid, .contact-grid{grid-template-columns:1fr; gap:36px;}
   .service-grid{grid-template-columns:1fr 1fr;}
   .industry-grid{grid-template-columns:1fr 1fr;}
