@@ -1,20 +1,20 @@
 # Corelytic Technologies — Website
 
-Single-page marketing site for **Corelytic Technologies** (ERPNext, Odoo, Salesforce,
+Marketing site for **Corelytic Technologies** (ERPNext, Odoo, Salesforce,
 Zoho, ERP consulting, Excel Automation, Power BI & Looker services).
 
 ## Files
 
 ```
-website_2/
-├── index.html            ← home page
-├── services/             ← one detail page per service (ERPNext, Salesforce, Zoho, Odoo, AWS, Custom Apps, Excel, Power BI)
-├── style.css
-├── script.js
-├── assets/
-│   └── favicon.svg
+corelytic-website/
+├── index.html            ← home page (uses home.css + home.js)
+├── services/             ← one page per service (ERPNext, Odoo, Salesforce, Zoho, AWS, Custom Apps, Excel, Power BI & Looker)
+├── industries/           ← one page per industry (Manufacturing, Retail, Pharma, FMCG, Logistics, Services, Education)
+├── style.css, script.js  ← shared by service & industry pages
+├── assets/               ← logos, favicon, og-cover.png, sections.css/js (service & industry page widgets)
+├── 404.html, sitemap.xml, robots.txt
 ├── google-apps-script/
-│   └── Code.gs          ← paste this into Google Apps Script (not into the website)
+│   └── Code.gs           ← paste this into Google Apps Script (not into the website)
 └── README.md
 ```
 
@@ -25,7 +25,7 @@ The form on the site does **not** save anywhere until you complete this step.
 1. Go to [sheets.google.com](https://sheets.google.com) → create a new blank Sheet.
 2. Rename the first tab (bottom-left) to `Leads`.
 3. In row 1, add these column headers exactly:
-   `Timestamp | Name | Phone | Email | Service | Message`
+   `Timestamp | Name | Phone | Email | Service | Message | Page`
 4. In the Sheet menu, go to **Extensions → Apps Script**.
 5. Delete the placeholder code you see there, and paste in the entire contents
    of `google-apps-script/Code.gs` from this folder.
@@ -40,12 +40,12 @@ The form on the site does **not** save anywhere until you complete this step.
    for personal Apps Script projects).
 8. Copy the **Web app URL** shown after deployment
    (looks like `https://script.google.com/macros/s/XXXXXXXX/exec`).
-9. Open `script.js` in this project, find this line near the bottom:
+9. Open `script.js` **and** `home.js` in this project, find this line in each:
    ```js
    const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
    ```
-   Replace the placeholder text with the URL you copied.
-10. Save, and re-upload/push the updated `script.js`. Every form submission
+   Replace the placeholder text with the URL you copied (same URL in both files).
+10. Save, and re-upload/push the updated `script.js` and `home.js`. Every form submission
     will now appear as a new row in your `Leads` sheet.
 
 > If you ever change the script's code later, you must create a
@@ -54,14 +54,14 @@ The form on the site does **not** save anywhere until you complete this step.
 
 ## 2. Host it for free on GitHub Pages
 
-1. Create a new **public** repository on GitHub (e.g. `gridcell-website`).
+1. Create a new **public** repository on GitHub (e.g. `corelytic-website`).
 2. Upload all files from this folder — keep the same folder structure
    (`index.html` must sit in the repository root, not inside a subfolder).
 3. Go to the repo's **Settings → Pages**.
 4. Under "Build and deployment" → Source, select **Deploy from a branch**.
 5. Branch: `main`, folder: `/ (root)` → **Save**.
 6. Wait 1–2 minutes. GitHub will show your live URL, e.g.
-   `https://yourusername.github.io/gridcell-website/`.
+   `https://yourusername.github.io/corelytic-website/`.
 
 ### Using a custom domain (optional)
 If you later buy a domain, add a `CNAME` file at the repo root containing
@@ -70,13 +70,13 @@ GitHub Pages per [GitHub's custom domain docs](https://docs.github.com/pages/con
 
 ## 3. Editing content
 
-- All visible text is in `index.html` — search for the section you want to
+- Home page text is in `index.html`; each service/industry page has its own `.html` file — search for the section you want to
   change (`<!-- ============ SERVICES ============ -->` etc.) and edit directly.
-- Colors and spacing live in `style.css` under `:root` at the top (change the
+- Colors and spacing live in `home.css` (home page) and `style.css` (other pages) under `:root` at the top (change the
   hex values once, and they update everywhere).
-- Company contact details (phone, email, LinkedIn) appear in three places in
-  `index.html`: the "About" section, the "Contact" section, and the footer —
-  update all three if they ever change.
+- Company contact details (phone, email, LinkedIn) appear in
+  every `.html` page (topbar, contact section, footer, WhatsApp button) plus
+  `script.js` / `home.js` — use find-and-replace across the whole folder.
 
 ## 4. Local preview before publishing
 
