@@ -1,0 +1,160 @@
+// =========================================================
+// Corelytic Technologies — free checklist download (lead magnet)
+// "Continue with Google" (official Google Identity Services button) or email,
+// saves the lead to the Leads sheet, then downloads the PDF.
+// =========================================================
+(function () {
+  const GOOGLE_CLIENT_ID = '565283614974-a27ecrqlnpr646jo9thlvojqq6ffm3ec.apps.googleusercontent.com';
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz05EYySBHhffLOV7Ehs19Hz8R-ymxAXdHS1yJusLsjlC_Xu_I0GItKswh4_BnI0UU/exec';
+  const PDF_NAME = 'ERPNext-Implementation-Checklist-Corelytic.pdf';
+  const PDF_TITLE = 'ERPNext Implementation Checklist';
+
+  // Show on the home page, the ERPNext page and every industry page.
+  const path = location.pathname;
+  const show = /\/corelytic-website\/?$|\/index\.html$|\/services\/erpnext\.html$|\/industries\//.test(path);
+  const contact = document.getElementById('contact');
+  if (!show || !contact) return;
+
+  const base = new URL('.', document.currentScript ? document.currentScript.src : location.href).href; // .../assets/
+  const pdfDataUrl = base + 'erpnext-checklist.b64.txt';
+  const privacyUrl = new URL('../privacy.html', base).href;
+
+  // ---------- styles ----------
+  const css = document.createElement('style');
+  css.textContent = `
+  .lm-wrap{padding:70px 0 10px}
+  .lm-card{max-width:980px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+    background:#fff;border:1px solid #E3E9F2;border-radius:20px;padding:30px 34px;box-shadow:0 10px 30px rgba(10,42,94,.07)}
+  .lm-doc{width:96px;height:124px;border-radius:10px;background:linear-gradient(160deg,#0A2A5E,#1D5FD6);position:relative;
+    box-shadow:0 8px 20px rgba(10,42,94,.25);color:#fff;font:700 11px/1.25 'Space Grotesk',Inter,sans-serif;padding:14px 11px;box-sizing:border-box}
+  .lm-doc:after{content:'PDF';position:absolute;right:-8px;bottom:12px;background:#FF9933;color:#0A2A5E;font:700 11px Inter,sans-serif;
+    padding:3px 7px;border-radius:6px}
+  .lm-doc i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.35);margin-top:7px}
+  .lm-eyebrow{display:inline-block;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#B45309;
+    background:#FFF4E6;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+  .lm-card h3{font-family:'Space Grotesk',Inter,sans-serif;color:#0A2A5E;font-size:24px;line-height:1.25;margin:0 0 6px}
+  .lm-card p{color:#4B5563;margin:0 0 16px;font-size:15px;line-height:1.55}
+  .lm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+  .lm-alt{background:none;border:0;color:#1D5FD6;font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+  .lm-email{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .lm-email.open{display:flex}
+  .lm-email input{flex:1;min-width:220px;padding:11px 14px;border:1px solid #CBD5E1;border-radius:10px;font:15px Inter,sans-serif}
+  .lm-email button{padding:11px 18px;border:0;border-radius:10px;background:#0A2A5E;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+  .lm-note{font-size:12.5px !important;color:#6B7280 !important;margin:12px 0 0 !important}
+  .lm-msg{font:500 14px Inter,sans-serif;margin-top:10px;color:#047857}
+  .lm-msg.err{color:#B91C1C}
+  @media (max-width:640px){.lm-card{grid-template-columns:1fr;padding:24px 20px;text-align:left}.lm-doc{width:76px;height:98px}}
+  `;
+  document.head.appendChild(css);
+
+  // ---------- markup ----------
+  const sec = document.createElement('section');
+  sec.className = 'lm-wrap';
+  sec.id = 'free-checklist';
+  sec.innerHTML = `
+  <div class="container">
+    <div class="lm-card">
+      <div class="lm-doc" aria-hidden="true">ERPNext<br>Checklist<i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div>
+      <div>
+        <span class="lm-eyebrow">Free download</span>
+        <h3>${PDF_TITLE}</h3>
+        <p>6 stages and 32 checkpoints to plan an ERPNext rollout — scoping, GST setup, data migration, testing and go-live — plus the common mistakes that delay projects. 2-page PDF.</p>
+        <div class="lm-actions">
+          <div id="lmGoogleBtn"></div>
+          <button type="button" class="lm-alt" id="lmAlt">or get it with your email</button>
+        </div>
+        <form class="lm-email" id="lmEmailForm" novalidate>
+          <input type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address">
+          <button type="submit">Download PDF</button>
+        </form>
+        <div class="lm-msg" id="lmMsg" role="status"></div>
+        <p class="lm-note">We use your name and email to send this checklist and occasional updates about our services. No spam. See our <a href="${privacyUrl}">privacy policy</a>.</p>
+      </div>
+    </div>
+  </div>`;
+  contact.parentNode.insertBefore(sec, contact);
+
+  const msg = sec.querySelector('#lmMsg');
+  const setMsg = (t, err) => { msg.textContent = t; msg.className = 'lm-msg' + (err ? ' err' : ''); };
+
+  // ---------- save lead + download ----------
+  async function downloadPdf() {
+    const b64 = (await fetch(pdfDataUrl).then(r => { if (!r.ok) throw new Error('pdf'); return r.text(); })).replace(/\s+/g, '');
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = PDF_NAME;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function saveLead(lead) {
+    const payload = Object.assign({
+      leadType: 'pdf',
+      service: 'PDF: ' + PDF_TITLE,
+      submittedAt: new Date().toISOString(),
+      page: location.pathname,
+      visitorId: window.CorelyticAnalytics ? window.CorelyticAnalytics.visitorId() : ''
+    }, lead);
+    return fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  async function complete(lead, how) {
+    setMsg('Preparing your PDF…');
+    saveLead(lead);                                   // don't make the visitor wait for the sheet
+    if (window.CorelyticAnalytics) window.CorelyticAnalytics.track('pdf_download', { label: how, page: location.pathname });
+    try {
+      await downloadPdf();
+      setMsg('Thanks' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + '! Your checklist is downloading.');
+    } catch (e) {
+      setMsg('Download failed — please email gridcellsolutions@gmail.com and we will send it to you.', true);
+    }
+  }
+
+  // ---------- Continue with Google ----------
+  function decodeJwt(token) {
+    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(atob(part).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    return JSON.parse(json);
+  }
+
+  function onGoogle(resp) {
+    try {
+      const p = decodeJwt(resp.credential);
+      complete({ name: p.name || '', email: p.email || '', message: 'Downloaded via Google sign-in', source: 'google' }, 'google');
+    } catch (e) { setMsg('Something went wrong. Please try the email option.', true); }
+  }
+
+  if (GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true; s.defer = true;
+    s.onload = () => {
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, ux_mode: 'popup', auto_select: false });
+      google.accounts.id.renderButton(document.getElementById('lmGoogleBtn'),
+        { type: 'standard', theme: 'filled_blue', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'left' });
+    };
+    document.head.appendChild(s);
+  } else {
+    sec.querySelector('#lmEmailForm').classList.add('open');
+    sec.querySelector('#lmAlt').style.display = 'none';
+  }
+
+  // ---------- email option ----------
+  sec.querySelector('#lmAlt').addEventListener('click', () => {
+    sec.querySelector('#lmEmailForm').classList.toggle('open');
+    sec.querySelector('#lmEmailForm input').focus();
+  });
+  sec.querySelector('#lmEmailForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = e.target.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg('Please enter a valid email address.', true); return; }
+    complete({ name: '', email, message: 'Downloaded via email form', source: 'email' }, 'email');
+  });
+})();
