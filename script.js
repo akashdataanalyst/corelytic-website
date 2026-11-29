@@ -4,7 +4,7 @@
 
 // Festival effects (assets/festive.js) + visitor analytics (assets/analytics.js)
 (function () {
-  ['assets/festive.js', 'assets/analytics.js'].forEach(file => {
+  ['assets/festive.js', 'assets/analytics.js', 'assets/lead-magnet.js'].forEach(file => {
     const s = document.createElement('script');
     s.src = new URL(file, document.currentScript.src).href;
     s.defer = true;
