@@ -7,8 +7,8 @@
 // STEP: paste your IDs here.
 // Clarity: clarity.microsoft.com → your project → Settings → Project ID
 // GA4: analytics.google.com → Admin → Data streams → Measurement ID (G-...)
-const CLARITY_PROJECT_ID = 'PASTE_CLARITY_PROJECT_ID';   // e.g. 'k8x2abcd12'
-const GA4_MEASUREMENT_ID = 'PASTE_GA4_MEASUREMENT_ID';   // e.g. 'G-ABC123XYZ9'
+const CLARITY_PROJECT_ID = 'zl9xf64tgj';   // e.g. 'k8x2abcd12'
+const GA4_MEASUREMENT_ID = 'G-9PSQVZQXVY';   // e.g. 'G-ABC123XYZ9'
 
 (function () {
   const CONSENT_KEY = 'corelytic_analytics_consent';     // 'yes' | 'no'
