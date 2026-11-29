@@ -42,8 +42,10 @@ function doPost(e) {
     const name = clean_(data.name, 120);
     const phone = clean_(data.phone, 30);
     const email = clean_(data.email, 160);
-    if (!name || !phone || !email) {
-      return reply_({ result: 'error', message: 'Name, phone and email are required.' });
+    // Free PDF downloads only need an email; the contact form needs name, phone and email.
+    const isPdf = data.leadType === 'pdf';
+    if (isPdf ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) : (!name || !phone || !email)) {
+      return reply_({ result: 'error', message: isPdf ? 'A valid email is required.' : 'Name, phone and email are required.' });
     }
 
     // A leading = + - @ would make Sheets treat the text as a formula.
