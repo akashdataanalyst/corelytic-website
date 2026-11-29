@@ -39,6 +39,9 @@ function doPost(e) {
     // Honeypot: the hidden "website" field is only ever filled in by bots.
     if (data.website) return reply_({ result: 'success' });
 
+    // Optional call-back after a PDF download: add the phone number to that download's row.
+    if (data.leadType === 'callback') return saveCallback_(data);
+
     const name = clean_(data.name, 120);
     const phone = clean_(data.phone, 30);
     const email = clean_(data.email, 160);
@@ -73,6 +76,42 @@ function doPost(e) {
 
   } catch (error) {
     return reply_({ result: 'error', message: error.toString() });
+  }
+}
+
+function saveCallback_(data) {
+  const phone = clean_(data.phone, 20);
+  if (!/^\+91[6-9]\d{9}$/.test(phone)) return reply_({ result: 'error', message: 'A valid mobile number is required.' });
+  const email = clean_(data.email, 160).toLowerCase();
+  const note = 'Requested a 15-min call';
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
+    const last = sheet.getLastRow();
+    const start = Math.max(2, last - 199);               // look at the latest 200 rows
+    if (email && last >= 2) {
+      const rows = sheet.getRange(start, 1, last - start + 1, 6).getValues();
+      for (let i = rows.length - 1; i >= 0; i--) {
+        if (String(rows[i][3]).trim().toLowerCase() === email && String(rows[i][4]).indexOf('PDF:') === 0) {
+          const r = start + i;
+          sheet.getRange(r, 3).setValue("'" + phone);
+          const msg = String(rows[i][5] || '');
+          sheet.getRange(r, 6).setValue(msg ? msg + ' | ' + note : note);
+          return reply_({ result: 'success', updated: r });
+        }
+      }
+    }
+    // Download row not found (rare): add a new row so the request is never lost.
+    const safe = v => (/^[=+\-@]/.test(v) ? "'" + v : v);
+    sheet.appendRow([
+      clean_(data.submittedAt, 40) || new Date().toISOString(),
+      safe(clean_(data.name, 120)), "'" + phone, safe(email),
+      safe(clean_(data.service, 60)), note, safe(clean_(data.page, 200)), safe(clean_(data.visitorId, 40))
+    ]);
+    return reply_({ result: 'success', updated: 0 });
+  } finally {
+    lock.releaseLock();
   }
 }
 
