@@ -95,7 +95,7 @@ const GA4_MEASUREMENT_ID = 'G-9PSQVZQXVY';   // e.g. 'G-ABC123XYZ9'
     else if (href.startsWith('mailto:')) track('email_click', { label: href.slice(7), page });
     else if (/linkedin\.com/i.test(href)) track('linkedin_click', { label, page });
     else if (a.matches('.btn, button, [class*="cta"]') && a.type !== 'submit') track('button_click', { label, page });
-    else if (/\/(services|industries)\//.test(href)) track('menu_click', { label, page });
+    else if (/(^|\/)(services|industries)\//.test(href)) track('menu_click', { label, page });
   }, true);
 
   // Checkboxes, radio buttons and dropdowns (e.g. the "Service" select in the contact form).
