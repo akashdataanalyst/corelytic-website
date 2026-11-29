@@ -7,7 +7,7 @@
  * SETUP STEPS (see README.md for the full walkthrough):
  * 1. Create a new Google Sheet. Rename the first tab to "Leads".
  *    In row 1, add these headers exactly:
- *    Timestamp | Name | Phone | Email | Service | Message | Page
+ *    Timestamp | Name | Phone | Email | Service | Message | Page | Visitor ID
  * 2. In that Sheet, go to Extensions > Apps Script.
  * 3. Delete any starter code and paste this whole file in.
  * 4. Click Deploy > New deployment > select type "Web app".
@@ -60,7 +60,8 @@ function doPost(e) {
         safe(email),
         safe(clean_(data.service, 60)),
         safe(clean_(data.message, 5000)),
-        safe(clean_(data.page, 200))
+        safe(clean_(data.page, 200)),
+        safe(clean_(data.visitorId, 40))
       ]);
     } finally {
       lock.releaseLock();
