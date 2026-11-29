@@ -10,17 +10,17 @@
   const PDFS = {
     erp: {
       file: 'erp-crm-guide.b64.txt', name: 'ERP-CRM-Selection-Guide-Corelytic.pdf',
-      title: 'How to Choose the Right ERP or CRM', thumb: 'ERP / CRM<br>Guide',
+      title: 'How to Choose the Right ERP or CRM', thumb: 'ERP / CRM<br>Guide', call: 'your ERP or CRM plan',
       desc: 'ERPNext, Odoo, Zoho and Salesforce compared side by side — licence model, hosting, GST support and best fit — plus the 6 questions to answer before you choose. 2-page PDF.'
     },
     erpnext: {
       file: 'erpnext-checklist.b64.txt', name: 'ERPNext-Implementation-Checklist-Corelytic.pdf',
-      title: 'ERPNext Implementation Checklist', thumb: 'ERPNext<br>Checklist',
+      title: 'ERPNext Implementation Checklist', thumb: 'ERPNext<br>Checklist', call: 'your ERPNext plan',
       desc: '6 stages and 32 checkpoints to plan an ERPNext rollout \u2014 scoping, GST setup, data migration, testing and go-live \u2014 plus the common mistakes that delay projects. 2-page PDF.'
     },
     zoho: {
       file: 'zoho-checklist.b64.txt', name: 'Zoho-Implementation-Checklist-Corelytic.pdf',
-      title: 'Zoho Implementation Checklist', thumb: 'Zoho<br>Checklist',
+      title: 'Zoho Implementation Checklist', thumb: 'Zoho<br>Checklist', call: 'your Zoho setup',
       desc: '6 stages and 26 checkpoints to set up Zoho CRM, Zoho Books and Zoho One \u2014 data centre, GST and e-invoicing, CRM\u2013Books sync, data migration and training. 2-page PDF.'
     }
   };
@@ -63,6 +63,14 @@
   .lm-note{font-size:12.5px !important;color:#6B7280 !important;margin:12px 0 0 !important}
   .lm-msg{font:500 14px Inter,sans-serif;margin-top:10px;color:#047857}
   .lm-msg.err{color:#B91C1C}
+  .lm-call{display:none;margin-top:14px;padding:16px 18px;border:1px solid #BFDBFE;background:#EFF6FF;border-radius:14px}
+  .lm-call.open{display:block}
+  .lm-call b{display:block;color:#0A2A5E;font:600 16px 'Space Grotesk',Inter,sans-serif;margin-bottom:4px}
+  .lm-call span{display:block;color:#4B5563;font-size:13.5px;margin-bottom:10px}
+  .lm-call form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .lm-call input{flex:1;min-width:200px;padding:11px 14px;border:1px solid #CBD5E1;border-radius:10px;font:15px Inter,sans-serif;background:#fff}
+  .lm-call button[type=submit]{padding:11px 18px;border:0;border-radius:10px;background:#16A34A;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+  .lm-call .lm-skip{background:none;border:0;color:#6B7280;font:500 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0 4px}
   @media (max-width:640px){.lm-card{grid-template-columns:1fr;padding:24px 20px;text-align:left}.lm-doc{width:76px;height:98px}}
   `;
   document.head.appendChild(css);
@@ -88,6 +96,15 @@
           <button type="submit">Download PDF</button>
         </form>
         <div class="lm-msg" id="lmMsg" role="status"></div>
+        <div class="lm-call" id="lmCall">
+          <b>Want a free 15-minute call to discuss ${PDF.call}?</b>
+          <span>Optional. Share your WhatsApp number and our team will call you within one business day.</span>
+          <form id="lmCallForm" novalidate>
+            <input type="tel" name="phone" placeholder="10-digit WhatsApp number" autocomplete="tel" inputmode="tel" aria-label="WhatsApp number">
+            <button type="submit">Yes, call me</button>
+            <button type="button" class="lm-skip" id="lmSkip">No thanks</button>
+          </form>
+        </div>
         <p class="lm-note">We use your name and email to send this PDF and occasional updates about our services. No spam. See our <a href="${privacyUrl}">privacy policy</a>.</p>
       </div>
     </div>
@@ -125,13 +142,19 @@
     }).catch(() => {});
   }
 
+  let lastLead = null, lastSave = Promise.resolve();
+
   async function complete(lead, how) {
     setMsg('Preparing your PDF…');
-    saveLead(lead);                                   // don't make the visitor wait for the sheet
+    lastLead = lead;
+    lastSave = saveLead(lead);                        // don't make the visitor wait for the sheet
     if (window.CorelyticAnalytics) window.CorelyticAnalytics.track('pdf_download', { label: how, page: location.pathname });
     try {
       await downloadPdf();
       setMsg('Thanks' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + '! Your PDF is downloading.');
+      sec.querySelector('#lmEmailForm').classList.remove('open');
+      sec.querySelector('.lm-actions').style.display = 'none';
+      sec.querySelector('#lmCall').classList.add('open');
     } catch (e) {
       setMsg('Download failed — please email gridcellsolutions@gmail.com and we will send it to you.', true);
     }
@@ -182,5 +205,39 @@
     const email = e.target.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg('Please enter a valid email address.', true); return; }
     complete({ name: '', email, message: 'Downloaded via email form', source: 'email' }, 'email');
+  });
+
+  // ---------- optional call-back request ----------
+  const call = sec.querySelector('#lmCall');
+  sec.querySelector('#lmSkip').addEventListener('click', () => call.classList.remove('open'));
+  sec.querySelector('#lmCallForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    let d = e.target.phone.value.replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    if (!/^[6-9]\d{9}$/.test(d)) { setMsg('Please enter a valid 10-digit mobile number.', true); return; }
+    const phone = '+91' + d;
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await lastSave;                                 // make sure the download row exists first
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          leadType: 'callback', email: lastLead ? lastLead.email : '', name: lastLead ? lastLead.name : '',
+          phone, service: 'PDF: ' + PDF_TITLE, page: location.pathname, submittedAt: new Date().toISOString(),
+          visitorId: window.CorelyticAnalytics ? window.CorelyticAnalytics.visitorId() : ''
+        })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (out.result !== 'success') throw new Error(out.message || 'failed');
+      call.classList.remove('open');
+      setMsg('Thank you! We will call you on ' + phone + ' within one business day.');
+      if (window.CorelyticAnalytics) window.CorelyticAnalytics.track('callback_request', { label: PDF_TITLE, page: location.pathname });
+    } catch (err) {
+      setMsg('Could not send your number. Please WhatsApp us at +91 73009 63326.', true);
+      btn.disabled = false; btn.textContent = 'Yes, call me';
+    }
   });
 })();
