@@ -2,12 +2,14 @@
 // Corelytic Technologies — site script
 // =========================================================
 
-// Festival effects + form-success celebration (assets/festive.js)
+// Festival effects (assets/festive.js) + visitor analytics (assets/analytics.js)
 (function () {
-  const s = document.createElement('script');
-  s.src = new URL('assets/festive.js', document.currentScript.src).href;
-  s.defer = true;
-  document.head.appendChild(s);
+  ['assets/festive.js', 'assets/analytics.js'].forEach(file => {
+    const s = document.createElement('script');
+    s.src = new URL(file, document.currentScript.src).href;
+    s.defer = true;
+    document.head.appendChild(s);
+  });
 })();
 
 // 1. Mobile nav toggle
@@ -88,6 +90,7 @@ if (form) {
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.submittedAt = new Date().toISOString();
     payload.page = location.pathname;
+    payload.visitorId = window.CorelyticAnalytics ? window.CorelyticAnalytics.visitorId() : '';
 
     // Bot filled the hidden field: pretend it worked, send nothing.
     if (payload.website) {
@@ -117,6 +120,7 @@ if (form) {
       statusEl.className = 'form-status success';
       form.reset();
       if (window.CorelyticFestive) window.CorelyticFestive.celebrate();
+      if (window.CorelyticAnalytics) window.CorelyticAnalytics.track('form_submit', { label: payload.service || 'contact', page: payload.page });
     } catch (err) {
       statusEl.textContent = 'Something went wrong. Please email us directly at ' + CONTACT_EMAIL + '.';
       statusEl.className = 'form-status error';
