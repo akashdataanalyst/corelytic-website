@@ -6,17 +6,37 @@
 (function () {
   const GOOGLE_CLIENT_ID = '565283614974-a27ecrqlnpr646jo9thlvojqq6ffm3ec.apps.googleusercontent.com';
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz05EYySBHhffLOV7Ehs19Hz8R-ymxAXdHS1yJusLsjlC_Xu_I0GItKswh4_BnI0UU/exec';
-  const PDF_NAME = 'ERPNext-Implementation-Checklist-Corelytic.pdf';
-  const PDF_TITLE = 'ERPNext Implementation Checklist';
-
-  // Show on the home page, the ERPNext page and every industry page.
+  // One free PDF per page type. Pages not listed here show no download box.
+  const PDFS = {
+    erp: {
+      file: 'erp-crm-guide.b64.txt', name: 'ERP-CRM-Selection-Guide-Corelytic.pdf',
+      title: 'How to Choose the Right ERP or CRM', thumb: 'ERP / CRM<br>Guide',
+      desc: 'ERPNext, Odoo, Zoho and Salesforce compared side by side — licence model, hosting, GST support and best fit — plus the 6 questions to answer before you choose. 2-page PDF.'
+    },
+    erpnext: {
+      file: 'erpnext-checklist.b64.txt', name: 'ERPNext-Implementation-Checklist-Corelytic.pdf',
+      title: 'ERPNext Implementation Checklist', thumb: 'ERPNext<br>Checklist',
+      desc: '6 stages and 32 checkpoints to plan an ERPNext rollout \u2014 scoping, GST setup, data migration, testing and go-live \u2014 plus the common mistakes that delay projects. 2-page PDF.'
+    },
+    zoho: {
+      file: 'zoho-checklist.b64.txt', name: 'Zoho-Implementation-Checklist-Corelytic.pdf',
+      title: 'Zoho Implementation Checklist', thumb: 'Zoho<br>Checklist',
+      desc: '6 stages and 26 checkpoints to set up Zoho CRM, Zoho Books and Zoho One \u2014 data centre, GST and e-invoicing, CRM\u2013Books sync, data migration and training. 2-page PDF.'
+    }
+  };
   const path = location.pathname;
-  const show = /\/corelytic-website\/?$|\/index\.html$|\/services\/erpnext\.html$|\/industries\//.test(path);
+  const key = /\/services\/erpnext\.html$/.test(path) ? 'erpnext'
+            : /\/services\/zoho\.html$/.test(path) ? 'zoho'
+            : /\/corelytic-website\/?$|\/index\.html$|\/industries\//.test(path) ? 'erp'
+            : null;
   const contact = document.getElementById('contact');
-  if (!show || !contact) return;
+  if (!key || !contact) return;
+  const PDF = PDFS[key];
+  const PDF_NAME = PDF.name;
+  const PDF_TITLE = PDF.title;
 
   const base = new URL('.', document.currentScript ? document.currentScript.src : location.href).href; // .../assets/
-  const pdfDataUrl = base + 'erpnext-checklist.b64.txt';
+  const pdfDataUrl = base + PDF.file;
   const privacyUrl = new URL('../privacy.html', base).href;
 
   // ---------- styles ----------
@@ -54,11 +74,11 @@
   sec.innerHTML = `
   <div class="container">
     <div class="lm-card">
-      <div class="lm-doc" aria-hidden="true">ERPNext<br>Checklist<i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div>
+      <div class="lm-doc" aria-hidden="true">${PDF.thumb}<i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div>
       <div>
         <span class="lm-eyebrow">Free download</span>
         <h3>${PDF_TITLE}</h3>
-        <p>6 stages and 32 checkpoints to plan an ERPNext rollout — scoping, GST setup, data migration, testing and go-live — plus the common mistakes that delay projects. 2-page PDF.</p>
+        <p>${PDF.desc}</p>
         <div class="lm-actions">
           <div id="lmGoogleBtn"></div>
           <button type="button" class="lm-alt" id="lmAlt">or get it with your email</button>
@@ -68,7 +88,7 @@
           <button type="submit">Download PDF</button>
         </form>
         <div class="lm-msg" id="lmMsg" role="status"></div>
-        <p class="lm-note">We use your name and email to send this checklist and occasional updates about our services. No spam. See our <a href="${privacyUrl}">privacy policy</a>.</p>
+        <p class="lm-note">We use your name and email to send this PDF and occasional updates about our services. No spam. See our <a href="${privacyUrl}">privacy policy</a>.</p>
       </div>
     </div>
   </div>`;
@@ -111,7 +131,7 @@
     if (window.CorelyticAnalytics) window.CorelyticAnalytics.track('pdf_download', { label: how, page: location.pathname });
     try {
       await downloadPdf();
-      setMsg('Thanks' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + '! Your checklist is downloading.');
+      setMsg('Thanks' + (lead.name ? ', ' + lead.name.split(' ')[0] : '') + '! Your PDF is downloading.');
     } catch (e) {
       setMsg('Download failed — please email gridcellsolutions@gmail.com and we will send it to you.', true);
     }
@@ -131,19 +151,25 @@
     } catch (e) { setMsg('Something went wrong. Please try the email option.', true); }
   }
 
+  function showEmail() {
+    sec.querySelector('#lmEmailForm').classList.add('open');
+    sec.querySelector('#lmAlt').style.display = 'none';
+  }
+
   if (GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client';
     s.async = true; s.defer = true;
+    s.onerror = showEmail;                          // Google blocked or offline: fall back to email
     s.onload = () => {
+      if (!window.google || !google.accounts || !google.accounts.id) { showEmail(); return; }
       google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, ux_mode: 'popup', auto_select: false });
       google.accounts.id.renderButton(document.getElementById('lmGoogleBtn'),
         { type: 'standard', theme: 'filled_blue', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'left' });
     };
     document.head.appendChild(s);
   } else {
-    sec.querySelector('#lmEmailForm').classList.add('open');
-    sec.querySelector('#lmAlt').style.display = 'none';
+    showEmail();
   }
 
   // ---------- email option ----------
