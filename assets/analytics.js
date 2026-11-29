@@ -126,7 +126,7 @@ const GA4_MEASUREMENT_ID = 'G-9PSQVZQXVY';   // e.g. 'G-ABC123XYZ9'
       'font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
     bar.innerHTML =
       '<span style="flex:1;min-width:220px">We use cookies to understand how visitors use this site and improve it. ' +
-      'Form fields you type are never recorded.</span>' +
+      'Form fields you type are never recorded. <a href="/corelytic-website/privacy.html" style="color:#FFB366">Privacy policy</a></span>' +
       '<button type="button" data-c="no" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:8px 14px;border-radius:8px;cursor:pointer">Decline</button>' +
       '<button type="button" data-c="yes" style="background:#FF9933;color:#0A2A5E;border:0;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer">Accept</button>';
     bar.addEventListener('click', e => {
